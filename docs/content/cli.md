@@ -156,7 +156,8 @@ Refreshes only the build wiring:
 | `package.json` | |
 | `scripts/`, `packages/` | |
 
-Replaced files are backed up to `.mars-update-backup` first.
+Replaced files are backed up first, to a temporary directory outside the
+project, so a failed refresh never deletes the tree it is restoring from.
 
 ## `mars dev`
 

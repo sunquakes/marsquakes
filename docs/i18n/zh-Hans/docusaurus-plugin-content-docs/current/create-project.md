@@ -204,6 +204,6 @@ mars update
 
 它会刷新 `AGENTS.md`、`.agents/`、`turbo.json`、`pnpm-workspace.yaml`、
 `platforms.json`、`package.json`、`scripts/` 和 `packages/`，并刻意跳过
-`apps/`、`docs/`、`.docs/` 和 `design/`。被替换的文件会先备份到
-`.mars-update-backup`。见
+`apps/`、`docs/`、`.docs/` 和 `design/`。被替换的文件会先备份到项目之外的临时目录，
+因此刷新失败也不会删掉正在恢复的项目目录。见
 [`mars update`](./cli.md#mars-update)。

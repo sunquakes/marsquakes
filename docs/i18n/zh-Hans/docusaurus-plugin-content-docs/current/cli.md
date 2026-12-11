@@ -146,7 +146,7 @@ mars update
 | `package.json` | |
 | `scripts/`、`packages/` | |
 
-被替换的文件会先备份到 `.mars-update-backup`。
+被替换的文件会先备份到项目之外的临时目录，因此刷新失败也不会删掉正在恢复的项目目录。
 
 ## `mars dev`
 
