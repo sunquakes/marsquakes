@@ -217,5 +217,6 @@ mars update
 
 This refreshes `AGENTS.md`, `.agents/`, `turbo.json`, `pnpm-workspace.yaml`,
 `platforms.json`, `package.json`, `scripts/` and `packages/`, and deliberately
-skips `apps/`, `docs/`, `.docs/` and `design/`. Replaced files are backed up to
-`.mars-update-backup` first. See [`mars update`](./cli.md#mars-update).
+skips `apps/`, `docs/`, `.docs/` and `design/`. Replaced files are backed up
+first, to a temporary directory outside the project, so a failed refresh never
+deletes the tree it is restoring from. See [`mars update`](./cli.md#mars-update).

@@ -1,3 +1,19 @@
+## [0.1.1] - 2026-12-11
+
+### Fixed
+
+- Fix `mars update` deleting the project when the refresh fails: the backup is now written to the system temp directory instead of `<project>/.mars-update-backup`, so the failure path no longer removes the tree it is about to restore from.
+
+### Changed
+
+- `mars update` now refreshes `.agents/` together with `AGENTS.md` and the workspace config, so the routing links in the root instructions resolve in an updated project.
+
+### Documentation
+
+- Document the versioning and release contract: derive the next version from the published tags with `git ls-remote` rather than `git describe`, keep the tag, `packages/mars-cli/package.json` and the `CHANGELOG.md` heading identical, and release in the fixed order `develop` → pull request into `main` → tag the merged commit.
+
+---
+
 ## [0.1.0] - 2026-09-30
 
 First public release of the `mars` command.

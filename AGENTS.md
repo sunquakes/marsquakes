@@ -242,6 +242,56 @@ trailing period.
 open a pull request from `develop` into `main`. PR titles and descriptions are in
 English and state what changed and why.
 
+## Versioning
+
+The next version is derived from the published tags, never chosen by feel. One
+number covers `packages/mars-cli/package.json`, the `CHANGELOG.md` heading and
+the pushed tag.
+
+**1. Read the latest tag from the remote.**
+
+```bash
+git fetch --tags origin
+git ls-remote --tags --sort='-v:refname' origin
+```
+
+Take the first entry shaped like `x.y.z` and ignore the `^{}` lines that
+annotated tags add next to their peeled commit. Use `ls-remote`, not
+`git describe`: the sandbox is usually a shallow clone that cannot walk back to
+old tags, and the release is triggered by the pushed tag rather than by local
+history. Tags carry no `v` prefix, so they match the `version` field and the
+`CHANGELOG.md` heading verbatim.
+
+**2. Pick the increment from the change.**
+
+| Change | Increment | Example |
+|--------|-----------|---------|
+| fix, refactor, docs | patch `x.y.z+1` | 0.1.0 → 0.1.1 |
+| new feature | minor `x.y+1.0` | 0.1.0 → 0.2.0 |
+| breaking change to a public API | major `x+1.0.0` | 0.1.0 → 1.0.0 |
+
+**3. Keep the three in step.** `version` in
+[`packages/mars-cli/package.json`](packages/mars-cli/package.json), the
+`## [x.y.z] - YYYY-MM-DD` heading in [`CHANGELOG.md`](CHANGELOG.md) and the git
+tag must be identical; a mismatch is a bug, not a convention.
+
+### Releasing
+
+Once the number is fixed, the release runs in this order — it cannot be
+reordered:
+
+1. Update `CHANGELOG.md` and the version in `packages/mars-cli/package.json`.
+2. Commit `chore(release): x.y.z` and push `develop`.
+3. Open a pull request from `develop` into `main` and merge it.
+4. Tag that merge commit and push the tag. `release.yml` then publishes
+   `@marsquakes/cli` to npm and creates the GitHub Release, using the matching
+   `CHANGELOG.md` section as its notes. The docs site is deployed separately by
+   `deploy-docs.yml` on every push to `main`, so the release workflow does not
+   build it.
+
+Never change the version in `packages/mars-cli/package.json` or `CHANGELOG.md`
+on your own initiative — only when the user explicitly asks for a release.
+
 ## Where the detail lives
 
 | Topic | File |
