@@ -131,8 +131,10 @@ pnpm run init
 node packages/mars-cli/bin/mars.js create my-project --from .
 ```
 
-完整的 Docker、工具链与 CI 细节见 [AGENTS.md](./AGENTS.md)，每个平台目录也有各自的
-`AGENTS.md`。改动哪个平台，就读对应那一份。
+智能体指令是分层的：根目录 [AGENTS.md](./AGENTS.md) 存放跨平台规则和“任务 → 该读哪个
+文件”的路由表，每个平台目录有各自的 `AGENTS.md`，Docker、工具链与 CI 的深入说明放在
+[`.agents/references/`](./.agents/references/)。先读离你最近的那份，任务需要时再打开
+对应的参考文件。
 
 ## 许可证
 

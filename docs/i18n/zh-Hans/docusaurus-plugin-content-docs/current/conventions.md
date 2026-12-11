@@ -6,9 +6,8 @@ sidebar_position: 6
 
 # 规范
 
-这些是 `mars create` 生成的每个项目都内置的约定。权威版本随项目一起交付，位于
-项目根目录的 `AGENTS.md` —— 它同时也是 AI 编码助手读取的上下文 —— 本页是面向
-站点读者的镜像。
+这些是 `mars create` 生成的每个项目都内置的约定。权威版本随项目一起交付，是一组体量
+很小的智能体指令文件 —— 根目录的 `AGENTS.md` 是入口 —— 本页是面向站点读者的镜像。
 
 ## 目录规则
 
@@ -17,7 +16,26 @@ sidebar_position: 6
 - **对外发布的页面**放 `docs/content/`，即文档站点的内容目录。
 - **设计资源**（设计稿、图片、切图）放 `design/`。
 - **平台代码**放 `apps/<platform>/`；共享 npm 包放 `packages/`。
+- **智能体指令**放 `AGENTS.md`（仓库根目录与各平台目录）和 `.agents/references/`；
+  可复用的智能体技能放 `.agents/skills/`。
 - 文档与设计文件都不得放在仓库根目录。临时文件请放系统临时目录，不要污染项目树。
+
+## 智能体指令
+
+规则是分层的，智能体只加载当前任务真正需要的那一层：
+
+| 层级 | 文件 | 内容 |
+| ---- | ---- | ---- |
+| 1 | `AGENTS.md` | 跨平台硬规则、命令速查，以及“任务 → 该读哪个文件”的路由表 |
+| 2 | `apps/<platform>/AGENTS.md` | 平台专属规则；继承第 1 层 |
+| 3 | `.agents/references/*.md` | 昂贵决策背后的原因与故障模式，按需读取 |
+
+`AGENTS.md` 是与厂商无关的入口；各家工具专属的文件只是指向它的一行指针。平台文件与
+根文件冲突时，以根文件为准。新规则放在能覆盖它的最窄一层，长解释写进
+`.agents/references/`，不要让根文件无限膨胀。
+
+`.agents/skills/` 存放可复用的智能体技能。`marsquakes-setup` 负责安装并验证宿主机
+工具链，同时也是引导 CI 执行的可执行规范。
 
 ## 文档站点
 
@@ -32,7 +50,7 @@ sidebar_position: 6
   文件名与英文原文一一对应。译文树镜像的是 `content/` 的**内容**，因此没有多出一层
   `content/`。
 - 界面文案在 `docs/i18n/zh-Hans/code.json` 中翻译；可用
-  `pnpm write-translations -- --locale zh-Hans` 重新生成骨架。
+  `pnpm -C docs write-translations --locale zh-Hans` 重新生成骨架。
 
 该站点**不是平台**。平台指的是可交付的应用目标，而文档描述的是这个项目本身，而不是
 项目交付的某个目标产物。因此 `docs/` 不在 `platforms.json` 的 `platforms` 之内 ——
@@ -66,7 +84,9 @@ sidebar_position: 6
 
 ## 分支
 
-`main` 为主干。功能分支 `feature/xxx`，修复分支 `fix/xxx`。
+`main` 是发布分支，任何人都不直接向其提交。日常集成在 `develop` 上进行，或从它切出
+短命的 `feature/xxx` / `fix/xxx` 分支，完成后向 `main` 发起 pull request。改动通过
+评审与 CI 之后才进入 `main`，而不是靠推送。
 
 ## 代码风格
 

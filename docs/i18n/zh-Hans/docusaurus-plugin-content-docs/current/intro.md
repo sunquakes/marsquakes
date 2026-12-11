@@ -47,6 +47,7 @@ my-app/
 ├── platforms.json           # 所有 mars 命令都读取的注册表
 ├── pnpm-workspace.yaml
 ├── turbo.json
+├── .agents/                 # 智能体技能 + 按需读取的参考库
 └── AGENTS.md                # 项目约定，同时供 AI 编码助手读取
 ```
 

@@ -131,8 +131,8 @@ You do not need to diagnose anything. Find your symptom, say the sentence:
 | The service keeps restarting with a data-store connection error | "Check the host-name setting for the data store and cache — inside one packaged system they must be `mysql` and `redis` — and start again" |
 | It restarts a few times on first launch, then settles | Nothing — wait for the structure to finish loading; only endless restarts are a fault |
 | An "address already in use" error | "Stop the development copies still running directly on my computer, or move the address in the settings file — do not improvise another way to change it" |
-| The website build fails on a different style file each time | "Check the required build setting in the top-level AGENTS.md — do not change the version pins" |
-| A memory error you know is not memory, or the data store dies during its first start | "This is the version-pin issue in the top-level AGENTS.md. Read it and leave the pinned image versions alone" |
+| The website build fails on a different style file each time | "Check the required build setting in the project's Docker reference (`.agents/references/docker.md`) — do not change the version pins" |
+| A memory error you know is not memory, or the data store dies during its first start | "This is the version-pin issue in `.agents/references/docker.md`. Read it and leave the pinned image versions alone" |
 | Pulling the standard packaged images fails or times out | "Configure the proxy for the box-running software — keep the standard images, do not swap in third-party ones" |
 | A database "access denied" after changing the password | "The password is only read when the storage is empty — reset the stored data and start fresh. That wipes what was in it" |
 | It has been silent for a long time | "Check which step you are on and tell me what is happening right now" |

@@ -143,9 +143,11 @@ Test the CLI without publishing:
 node packages/mars-cli/bin/mars.js create my-project --from .
 ```
 
-Full Docker, toolchain and CI details live in [AGENTS.md](./AGENTS.md), and each
-platform directory carries its own `AGENTS.md`. Read the one for the platform
-you are touching.
+Agent instructions are layered: [AGENTS.md](./AGENTS.md) holds the cross-platform
+rules and a task-routing table, each platform directory carries its own
+`AGENTS.md`, and the Docker, toolchain and CI deep dives live in
+[`.agents/references/`](./.agents/references/). Read the nearest file first and
+open a reference only when the task needs it.
 
 ## License
 

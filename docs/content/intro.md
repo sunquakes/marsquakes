@@ -51,6 +51,7 @@ my-app/
 ├── platforms.json           # the registry every mars command reads
 ├── pnpm-workspace.yaml
 ├── turbo.json
+├── .agents/                 # skills + on-demand reference library
 └── AGENTS.md                # conventions, also read by AI coding agents
 ```
 

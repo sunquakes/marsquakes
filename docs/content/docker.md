@@ -122,7 +122,8 @@ midway) and `--character-set-server=utf8mb4`.
 The base image pins a **patch** version, `mysql:8.0.36`, not the floating
 `mysql:8.0` — do not tidy that back. The official `mysql` images are Oracle
 Linux based, and OL 9 ships glibc 2.34, which trips the `clone3` seccomp
-constraint documented in AGENTS.md: on Docker 20.10.8 `mysql:8.0` (currently
+constraint documented in the project's Docker reference
+(`.agents/references/docker.md`): on Docker 20.10.8 `mysql:8.0` (currently
 8.0.46 / OL 9.7) fails during `--initialize` with `Can't create thread to handle
 bootstrap (errno: 1)`, then restart-loops complaining the data directory is not
 empty, which buries the real first error. `8.0.36` (OL 8.9, glibc 2.28) works.
