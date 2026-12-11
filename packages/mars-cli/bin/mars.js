@@ -487,7 +487,7 @@ Usage: mars <command> [options]
 
 Commands:
   create <project-name>    Create a new project from template
-  update                   Update project from template (preserves apps, docs, .docs)
+  update                   Update project from template (refreshes AGENTS.md and .agents/)
   dev                      Start development server (default: all enabled platforms)
   build                    Build project (default: all enabled platforms)
   init                     Initialize project dependencies and check environment
@@ -2941,7 +2941,13 @@ async function updateCommand(args) {
   console.log(`   Template: ${templateUrl}`);
 
   const tempDir = path.join(require('os').tmpdir(), `marsquakes-update-${Date.now()}`);
-  const backupDir = path.join(rootDir, '.mars-update-backup');
+  // Keep the backup outside the project. It used to live at
+  // <project>/.mars-update-backup, so the failure path deleted the project
+  // together with the copy it was about to restore from.
+  const backupDir = path.join(
+    require('os').tmpdir(),
+    `marsquakes-backup-${path.basename(rootDir)}-${Date.now()}`,
+  );
 
   try {
     console.log('\n📥 Fetching latest template...');
@@ -2966,6 +2972,9 @@ async function updateCommand(args) {
 
     const filesToUpdate = [
       'AGENTS.md',
+      // The root AGENTS.md routes to .agents/references/, so the reference
+      // library must be refreshed with it or the links point at missing files.
+      '.agents/',
       'turbo.json',
       'pnpm-workspace.yaml',
       'platforms.json',
@@ -3034,7 +3043,8 @@ async function updateCommand(args) {
     }
 
     console.log('\n✅ Update complete!');
-    console.log('\n📝 Note: Your apps/, docs/ and .docs/ directories were preserved.');
+    console.log('\n📝 Note: Your apps/, docs/ and .docs/ directories were preserved;');
+    console.log('   AGENTS.md, .agents/ and the workspace config were refreshed.');
     console.log(`   A backup was saved to: ${backupDir}`);
 
   } catch (e) {

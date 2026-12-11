@@ -37,6 +37,6 @@ You do not need to diagnose anything. Find your symptom, say the sentence:
 
 | What you see | Say this |
 | ------------ | -------- |
-| The build fails on a different style file each time | "Check the required build setting in the top-level AGENTS.md — do not change the version pins" |
+| The build fails on a different style file each time | "Check the required build setting in the project's Docker reference (`.agents/references/docker.md`) — do not change the version pins" |
 | The agent has been silent for a long time | "Are you waiting on something that never finishes? Start it the way that lets you keep talking to me, and tell me when it is up" |
 | The agent starts looking for a Docker way to build | "There is no Docker path for the desktop app, build it directly" |

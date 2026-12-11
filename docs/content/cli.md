@@ -19,7 +19,7 @@ mars <command> [options]
 | Command | Description |
 | ------- | ----------- |
 | `create <project-name>` | Create a new project from a template |
-| `update` | Update build wiring from the template, keeping `apps/`, `docs/`, `.docs/`, `design/` |
+| `update` | Refresh `AGENTS.md`, `.agents/` and the build wiring from the template, keeping `apps/`, `docs/`, `.docs/`, `design/` |
 | `dev` | Start development (default: all enabled platforms) |
 | `build` | Build (default: all enabled platforms) |
 | `init` | Install dependencies, then check and install the toolchain your selection implies |
@@ -121,6 +121,11 @@ skipped entirely rather than copied and deleted.
 5. Deletes the template's `.git`, initialises a fresh repository and creates an
    `init: create project from template` commit.
 
+The copied tree includes the layered agent instructions — the root `AGENTS.md`,
+each selected platform's own `AGENTS.md`, the `.agents/references/` library and
+the `.agents/skills/` playbook. See [Conventions](./conventions.md#agent-instructions)
+for how the layers fit together.
+
 It then prints the three commands you need next:
 
 ```bash
@@ -144,9 +149,10 @@ Refreshes only the build wiring:
 | Updated | Never touched |
 | ------- | ------------- |
 | `AGENTS.md` | `apps/` |
-| `turbo.json` | `docs/` |
-| `pnpm-workspace.yaml` | `.docs/` |
-| `platforms.json` | `design/` |
+| `.agents/` (skills + reference library) | `docs/` |
+| `turbo.json` | `.docs/` |
+| `pnpm-workspace.yaml` | `design/` |
+| `platforms.json` | |
 | `package.json` | |
 | `scripts/`, `packages/` | |
 

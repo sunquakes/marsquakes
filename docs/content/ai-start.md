@@ -126,12 +126,13 @@ guess the cause. Paste this so the agent knows not to touch them:
 
 ```text
 Before you change anything in this project, read the AGENTS.md file at the top
-level and tell me which versions and build settings it says must not be changed.
+level, follow it to the Docker reference it points at, and tell me which versions
+and build settings must not be changed.
 ```
 
 **What you should see:** the agent names specific version pins and one build
 setting, and explains it must leave them alone. If it cannot answer, it has not
-read the file — and will eventually "fix" one of them. Say: "read the file
+read the files — and will eventually "fix" one of them. Say: "read the file
 properly and answer again."
 
 And if a failed download ever makes it suggest swapping download sources:

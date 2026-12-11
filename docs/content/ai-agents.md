@@ -116,15 +116,19 @@ unfinished and get quietly ignored if chosen.
 
 ## Two rules to repeat in your prompts
 
-Agents get these two wrong more than anything else. Paste this whenever the agent
-is about to write documents or save its work:
+Agents get these wrong more than anything else. Paste this whenever the agent is
+about to write documents, change shared rules, or save its work:
 
 ```text
 Before you start: read the AGENTS.md file nearest to whatever you are changing
-and follow it. Notes and plans for me go in .docs/. Pages for the public website
-go in docs/content/ and must also be added to docs/sidebars.ts. Commit messages
-are in English.
+and follow it. It will point you at .agents/references/ when the task needs the
+deeper explanation — read only the file it names, not the whole folder. Notes and
+plans for me go in .docs/. Pages for the public website go in docs/content/ and
+must also be added to docs/sidebars.ts. Commit messages are in English.
 ```
+
+You do not need to know what is inside those files. The agent reads them for you;
+naming the nearest one is enough to stop it guessing at your project's rules.
 
 ## When something looks wrong
 
