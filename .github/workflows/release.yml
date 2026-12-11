@@ -9,10 +9,10 @@
 #     is deliberately not rebuilt or redeployed here
 #
 # Cut a release with:
-#   1. move the "## [Unreleased]" notes in CHANGELOG.md under
-#      a new "## [1.2.3] - YYYY-MM-DD" heading, separated from the previous
-#      release by a line containing only "---"
-#   2. pnpm -C packages/mars-cli version 1.2.3 --no-git-tag-version
+#   1. add the release notes under a new "## [1.2.3] - YYYY-MM-DD" heading at
+#      the top of CHANGELOG.md, separated from the previous release by a line
+#      containing only "---"
+#   2. cd packages/mars-cli && pnpm version 1.2.3 --no-git-tag-version
 #   3. git commit -am "chore(release): 1.2.3" and push develop
 #   4. after the PR into main is merged, tag that commit without a "v" prefix:
 #      git tag 1.2.3 && git push origin 1.2.3
@@ -101,9 +101,18 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
 
       # Fail early if the packed tarball would miss bin/ or config/ instead of
-      # publishing a broken CLI.
+      # publishing a broken CLI. `pnpm pack` has no --dry-run, so pack into the
+      # runner temp directory and inspect the file list it reports.
       - name: Inspect packed tarball
-        run: pnpm pack --dry-run
+        run: |
+          packed=$(pnpm pack --json --pack-destination "$RUNNER_TEMP")
+          files=$(printf '%s' "$packed" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).files.map((f) => f.path).join("\n")')
+          for entry in bin/mars.js config/registry-cn.json config/registry-default.json; do
+            if ! printf '%s\n' "$files" | grep -qx "$entry"; then
+              echo "::error::$entry is missing from the packed tarball"
+              exit 1
+            fi
+          done
         working-directory: packages/mars-cli
 
       # The tag must have a matching CHANGELOG section, otherwise the release
