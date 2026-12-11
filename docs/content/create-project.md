@@ -202,7 +202,9 @@ setup, develop, deploy. "Ready" platforms build and run out of the box;
 | Web, iOS, Windows, Linux, macOS | Scaffold only | covered by the [platform matrix](./platforms.md#the-platform-matrix) |
 
 Each platform directory also carries an `AGENTS.md` with its build commands,
-coding standards and gotchas — read it before touching that platform.
+coding standards and gotchas — read it before touching that platform. Docker,
+toolchain and CI deep dives live in `.agents/references/`; the root `AGENTS.md`
+routes you to the right one.
 
 ## Step 4 — Keep the wiring current
 
@@ -213,7 +215,7 @@ application code:
 mars update
 ```
 
-This refreshes `AGENTS.md`, `turbo.json`, `pnpm-workspace.yaml`, `platforms.json`,
-`package.json`, `scripts/` and `packages/`, and deliberately skips `apps/`,
-`docs/`, `.docs/` and `design/`. Replaced files are backed up to
+This refreshes `AGENTS.md`, `.agents/`, `turbo.json`, `pnpm-workspace.yaml`,
+`platforms.json`, `package.json`, `scripts/` and `packages/`, and deliberately
+skips `apps/`, `docs/`, `.docs/` and `design/`. Replaced files are backed up to
 `.mars-update-backup` first. See [`mars update`](./cli.md#mars-update).

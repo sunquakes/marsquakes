@@ -107,8 +107,8 @@ MySQL 镜像由 `apps/api/db/Dockerfile` 构建，把 JeecgBoot 的表结构内�
 
 :::caution
 基础镜像固定的是 **补丁版本** `mysql:8.0.36`，不是浮动的 `mysql:8.0`，请不要"顺手"改回去。
-`mysql` 官方镜像基于 Oracle Linux，而 OL 9 的 glibc 是 2.34，会触发 AGENTS.md 里记录的
-`clone3` seccomp 限制：在 Docker 20.10.8 上，`mysql:8.0`（当前 8.0.46 / OL 9.7）会在
+`mysql` 官方镜像基于 Oracle Linux，而 OL 9 的 glibc 是 2.34，会触发项目的 Docker
+参考文档（`.agents/references/docker.md`）里记录的 `clone3` seccomp 限制：在 Docker 20.10.8 上，`mysql:8.0`（当前 8.0.46 / OL 9.7）会在
 `--initialize` 阶段就以 `Can't create thread to handle bootstrap (errno: 1)` 失败，
 之后无限重启并抱怨数据目录非空，把真正的首个错误埋在日志深处。`8.0.36`（OL 8.9 / glibc 2.28）
 实测正常。升级这个固定版本前先确认新标签的 glibc：

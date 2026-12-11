@@ -156,6 +156,28 @@ enabled. `mars dev`, `mars build` and `mars clean` all read that file instead of
 hard-coding paths, and `mars init` derives the toolchain it installs from the
 same file.
 
+## Agent instructions in the generated project
+
+Every generated repository carries its own instructions, layered so an agent
+reads only what the current task needs:
+
+| Layer | File | Holds |
+| ----- | ---- | ----- |
+| 1 | `AGENTS.md` | Cross-platform rules, the command cheat sheet and a task-routing table |
+| 2 | `apps/<platform>/AGENTS.md` | Platform-specific rules; inherits layer 1 and does not restate it |
+| 3 | `.agents/references/*.md` | The reasoning and failure modes behind expensive decisions, read on demand |
+
+`.agents/skills/marsquakes-setup/` sits alongside them and is the playbook the
+agent follows to install and verify the host toolchain. `AGENTS.md` is the
+vendor-neutral entry point; tool-specific files are one-line pointers to it.
+
+`mars create` copies all three layers. `mars update` refreshes `AGENTS.md`,
+`.agents/` and the workspace config, while `apps/`, `docs/` and `.docs/` stay
+untouched — so a project keeps its own code and gets the improved rules. Add a
+platform rule to that platform's file, a cross-platform rule to the root, and
+long "why" material to `.agents/references/`; do not duplicate a rule into a
+second home.
+
 ## Requirements
 
 - Node.js >= 22.12.0

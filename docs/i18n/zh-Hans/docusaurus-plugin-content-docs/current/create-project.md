@@ -191,7 +191,8 @@ mars clean
 | Web、iOS、Windows、Linux、macOS | Scaffold only | 见[平台矩阵](./platforms.md#the-platform-matrix) |
 
 每个平台目录还带有各自的 `AGENTS.md`，包含构建命令、编码规范和注意事项，
-动手改那个平台之前先读它。
+动手改那个平台之前先读它。Docker、工具链与 CI 的深入说明放在 `.agents/references/`，
+根目录 `AGENTS.md` 会把你路由到对应那一份。
 
 ## 第 4 步 —— 保持接线为最新
 
@@ -201,7 +202,8 @@ mars clean
 mars update
 ```
 
-它会刷新 `AGENTS.md`、`turbo.json`、`pnpm-workspace.yaml`、`platforms.json`、
-`package.json`、`scripts/` 和 `packages/`，并刻意跳过 `apps/`、`docs/`、
-`.docs/` 和 `design/`。被替换的文件会先备份到 `.mars-update-backup`。见
+它会刷新 `AGENTS.md`、`.agents/`、`turbo.json`、`pnpm-workspace.yaml`、
+`platforms.json`、`package.json`、`scripts/` 和 `packages/`，并刻意跳过
+`apps/`、`docs/`、`.docs/` 和 `design/`。被替换的文件会先备份到
+`.mars-update-backup`。见
 [`mars update`](./cli.md#mars-update)。

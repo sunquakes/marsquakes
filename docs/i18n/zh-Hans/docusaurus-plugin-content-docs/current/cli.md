@@ -18,7 +18,7 @@ mars <command> [options]
 | 命令 | 说明 |
 | ---- | ---- |
 | `create <project-name>` | 从模板创建新项目 |
-| `update` | 从模板更新构建接线，保留 `apps/`、`docs/`、`.docs/`、`design/` |
+| `update` | 从模板刷新 `AGENTS.md`、`.agents/` 与构建接线，保留 `apps/`、`docs/`、`.docs/`、`design/` |
 | `dev` | 启动开发（默认：所有已启用的端） |
 | `build` | 构建（默认：所有已启用的端） |
 | `init` | 安装依赖，然后按你的勾选校验并安装对应工具链 |
@@ -112,6 +112,10 @@ Tauri 应用，你可以主动勾上，只是不属于默认项目。不写 `def
 5. 删除模板自带的 `.git`，重新初始化仓库，并创建一条
    `init: create project from template` 提交。
 
+复制过来的目录树里包含分层的智能体指令：根目录的 `AGENTS.md`、每个已选平台自己的
+`AGENTS.md`、`.agents/references/` 参考库，以及 `.agents/skills/` 里的技能手册。
+各层如何协作见[规范](./conventions.md)。
+
 随后它会打印接下来需要执行的三条命令：
 
 ```bash
@@ -135,9 +139,10 @@ mars update
 | 会更新 | 绝不触碰 |
 | ------ | -------- |
 | `AGENTS.md` | `apps/` |
-| `turbo.json` | `docs/` |
-| `pnpm-workspace.yaml` | `.docs/` |
-| `platforms.json` | `design/` |
+| `.agents/`（技能 + 参考库） | `docs/` |
+| `turbo.json` | `.docs/` |
+| `pnpm-workspace.yaml` | `design/` |
+| `platforms.json` | |
 | `package.json` | |
 | `scripts/`、`packages/` | |
 
