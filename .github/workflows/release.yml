@@ -87,9 +87,16 @@ jobs:
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Update package version
-        run: pnpm version "$VERSION" --no-git-tag-version
-        working-directory: packages/mars-cli
+      # The version is committed before the tag is cut, so the tag has to match
+      # packages/mars-cli/package.json instead of rewriting it here — bumping it
+      # again fails once both already agree.
+      - name: Verify package version matches the tag
+        run: |
+          committed=$(node -p "require('./packages/mars-cli/package.json').version")
+          if [ "$committed" != "$VERSION" ]; then
+            echo "::error::packages/mars-cli/package.json is $committed but the tag is $VERSION"
+            exit 1
+          fi
         env:
           VERSION: ${{ steps.version.outputs.version }}
 
