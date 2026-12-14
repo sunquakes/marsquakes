@@ -3,6 +3,7 @@
 ### Fixed
 
 - Fix `mars update` deleting the project when the refresh fails: the backup is now written to the system temp directory instead of `<project>/.mars-update-backup`, so the failure path no longer removes the tree it is about to restore from.
+- Fix the release workflow failing to publish with a `404 Not Found` from the npm registry: the OIDC token exchange of trusted publishing needs npm CLI 11.5.1 or later and is not performed by `pnpm publish`, so the workflow now publishes through `npm@11` launched with `pnpm dlx`.
 
 ### Changed
 
