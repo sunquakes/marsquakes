@@ -149,8 +149,14 @@ jobs:
       # trusted publisher once on npmjs.com (repo sunquakes/marsquakes,
       # workflow release.yml) and no secret is needed here. --provenance
       # attests that this package was built by this exact workflow run.
+      #
+      # The OIDC token exchange needs npm CLI >= 11.5.1, which is newer than
+      # the npm bundled with Node 22, and `pnpm publish` does not perform the
+      # exchange at all — either way the request reaches the registry
+      # unauthenticated and is rejected with a misleading 404. Publish through
+      # npm 11 instead, still launched by pnpm.
       - name: Publish to npm
-        run: pnpm publish --provenance --access public --no-git-checks
+        run: pnpm dlx npm@11 publish --provenance --access public
         working-directory: packages/mars-cli
 
       - name: Create GitHub Release
